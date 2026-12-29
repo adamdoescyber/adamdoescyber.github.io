@@ -1,68 +1,151 @@
 <!DOCTYPE html>
-<!-- Tells the browser this is a modern HTML page -->
 <html lang="en">
 
 <!-- HEAD: information for the browser. Visitors don't see it on the page. -->
 <head>
   <meta charset="utf-8">
-  <!-- Makes the page fit a phone screen -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- The text shown on the browser tab -->
-  <title>Adam</title>
-  <!-- Connects the page to its styling file -->
+  <title>Adam Does Cyber</title>
+  <meta name="description" content="Adam builds cyber security projects and explains how the internet really works.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
+  <!-- "defer" runs the script after the page has loaded -->
+  <script src="script.js" defer></script>
 </head>
 
-<!-- BODY: everything visitors see -->
 <body>
 
-  <!-- INTRO: who you are -->
-  <header>
-    <h1>Adam</h1>
-    <p>I work in cyber security. This site is where I share my projects and what I'm learning.</p>
-
-    <!-- Menu: each link jumps to the section with the matching id -->
+  <!-- TOP BAR -->
+  <header class="wrap top-bar">
+    <a class="logo" href="#top">Adam Does Cyber</a>
     <nav aria-label="Main menu">
-      <ul>
-        <li><a href="#skills">Skills</a></li>
-        <li hidden><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
     </nav>
   </header>
 
-  <main>
+  <main id="top" class="wrap">
 
-    <!-- SKILLS: only list a skill you can prove -->
-    <section id="skills">
-      <h2>Skills</h2>
-      <!-- Badge pictures are saved in the images folder. "alt" describes a picture to people who can't see it. -->
-      <ul class="badges">
-        <li><img src="images/security-plus.png" alt="CompTIA Security+ badge" width="140" height="140"> CompTIA Security+: core cyber security skills</li>
-        <li><img src="images/cysa-plus.png" alt="CompTIA CySA+ badge" width="140" height="140"> CompTIA CySA+: finding and responding to threats</li>
-        <li><img src="images/csap.png" alt="CompTIA CSAP badge" width="140" height="140"> CompTIA CSAP: earned by holding both Security+ and CySA+</li>
-      </ul>
+    <!-- THE TRIP: script.js moves the dot and changes the words -->
+    <section class="trip" aria-label="How you got to this page">
+      <h1>Here's how you got to this page.</h1>
+      <p class="intro">I'm Adam. I work in cyber security, and I build things that show how the internet really works.</p>
+
+      <div class="route">
+        <svg class="lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polyline class="line-all" points="2,72 21,22 40,66 60,18 79,64 98,26"></polyline>
+          <polyline class="line-done" id="line-done" points="2,72"></polyline>
+        </svg>
+        <div class="dot" id="dot" aria-hidden="true"></div>
+        <ol class="stops">
+          <li><button type="button" class="stop" aria-label="Stop 1: Your browser"><span>1</span><span class="stop-name">Your browser</span></button></li>
+          <li><button type="button" class="stop" aria-label="Stop 2: Resolver"><span>2</span><span class="stop-name">Resolver</span></button></li>
+          <li><button type="button" class="stop" aria-label="Stop 3: Root"><span>3</span><span class="stop-name">Root</span></button></li>
+          <li><button type="button" class="stop" aria-label="Stop 4: .com"><span>4</span><span class="stop-name">.com</span></button></li>
+          <li><button type="button" class="stop" aria-label="Stop 5: Cloudflare"><span>5</span><span class="stop-name">Cloudflare</span></button></li>
+          <li><button type="button" class="stop" aria-label="Stop 6: GitHub"><span>6</span><span class="stop-name">GitHub</span></button></li>
+        </ol>
+      </div>
+
+      <div class="speech">
+        <div class="speech-text">
+          <p class="who" id="who">Your browser asks</p>
+          <p class="says" id="says">“Where is adamdoescyber.com?”</p>
+        </div>
+        <button type="button" class="play" id="play">Play the trip</button>
+      </div>
     </section>
 
-    <!-- PROJECTS: not shown for now. To show it, delete the word "hidden" here and in the menu. Copy one <article> block to add another project -->
-    <section id="projects" hidden>
-      <h2>Projects</h2>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Things I'm building</h2>
+      <div class="tiles">
 
-      <article>
-        <h3>[project name]</h3>
-        <p>Status: [finished or In progress]</p>
-        <p>[what it does and what you learned]</p>
-        <p>[link to project]</p>
-      </article>
+        <article class="tile tile-big">
+          <div>
+            <h3>Who got breached, and what do I do?</h3>
+            <p>A tracker that tells finance teams which vendor breaches and exploited flaws matter, with plain steps to follow.</p>
+            <p class="status">Planned for breaches.adamdoescyber.com</p>
+          </div>
+          <svg role="img" aria-label="Sketch of a list of companies with one marked as breached" viewBox="0 0 360 240">
+<rect x="0" y="6" width="300" height="44" rx="12" fill="#101b2e" opacity="0.16"></rect>
+<rect x="0" y="64" width="300" height="44" rx="12" fill="#101b2e" opacity="0.16"></rect>
+<rect x="0" y="180" width="300" height="44" rx="12" fill="#101b2e" opacity="0.16"></rect>
+<rect x="24" y="118" width="336" height="54" rx="14" fill="#101b2e"></rect>
+<circle cx="52" cy="145" r="11" fill="#ffc83d"></circle>
+<rect x="78" y="138" width="124" height="14" rx="7" fill="#ffffff"></rect>
+<path d="M312 132 L328 160 H296 Z" fill="#ffc83d"></path>
+<rect x="24" y="21" width="110" height="14" rx="7" fill="#101b2e" opacity="0.45"></rect>
+<rect x="24" y="79" width="150" height="14" rx="7" fill="#101b2e" opacity="0.45"></rect>
+<rect x="24" y="195" width="92" height="14" rx="7" fill="#101b2e" opacity="0.45"></rect>
+</svg>
+        </article>
+
+        <article class="tile">
+          <svg role="img" aria-label="Sketch of a trap server with attackers heading toward it" viewBox="0 0 440 170">
+<path d="M14 24 C110 24 130 82 212 84 M14 86 H212 M14 148 C110 148 130 92 212 88" fill="none" stroke="#5d7399" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"></path>
+<circle cx="14" cy="24" r="9" fill="#f1f5fb"></circle><circle cx="112" cy="49" r="9" fill="#f1f5fb"></circle><circle cx="66" cy="86" r="9" fill="#f1f5fb"></circle><circle cx="150" cy="106" r="9" fill="#f1f5fb"></circle><circle cx="14" cy="148" r="9" fill="#f1f5fb"></circle>
+<path d="M236 20 H420 V152 H236 V112 M236 60 V20" fill="none" stroke="#ffc83d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+<rect x="282" y="50" width="104" height="30" rx="7" fill="#ffc83d"></rect><rect x="282" y="92" width="104" height="30" rx="7" fill="#ffc83d"></rect>
+<circle cx="300" cy="65" r="5" fill="#101b2e"></circle><circle cx="300" cy="107" r="5" fill="#101b2e"></circle>
+</svg>
+          <div>
+            <h3>A trap for attackers</h3>
+            <p>A fake server that records what attackers try, so I can study it and share the results.</p>
+            <p class="status">Planned: honeypot</p>
+          </div>
+        </article>
+
+        <article class="tile">
+          <svg role="img" aria-label="Sketch of a browser window with a padlock" viewBox="0 0 440 170">
+<rect x="50" y="8" width="340" height="154" rx="16" fill="none" stroke="#f1f5fb" stroke-width="5"></rect>
+<path d="M50 52 H390" stroke="#f1f5fb" stroke-width="5"></path>
+<circle cx="76" cy="30" r="6" fill="#f1f5fb"></circle><circle cx="98" cy="30" r="6" fill="#f1f5fb"></circle>
+<rect x="124" y="20" width="240" height="20" rx="10" fill="#3b4f70"></rect>
+<path d="M200 100 V88 C200 60 240 60 240 88 V100" fill="none" stroke="#ffc83d" stroke-width="7"></path>
+<rect x="188" y="98" width="64" height="46" rx="9" fill="#ffc83d"></rect>
+<circle cx="220" cy="120" r="6" fill="#101b2e"></circle>
+</svg>
+          <div>
+            <h3>The site you're on</h3>
+            <p>My own domain, signed with DNSSEC, locked with HTTPS and built with HTML, CSS and a little JavaScript.</p>
+            <a class="status" href="https://github.com/adamdoescyber/adamdoescyber.github.io">See the code</a>
+          </div>
+        </article>
+
+      </div>
     </section>
 
-    <!-- CONTACT: this page will be public, so no phone number or home address -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>GitHub: <a href="https://github.com/adamdoescyber">adamdoescyber</a></p>
-    </section>
+    <!-- WRITE-UPS: add this section, and a menu link, when the first post is ready -->
 
   </main>
+
+  <!-- ABOUT: this page is public, so no phone number, home address or employer -->
+  <footer id="about">
+    <div class="wrap about">
+      <svg role="img" aria-label="Drawing of a person at a laptop, face not shown" viewBox="0 0 240 240">
+<rect width="240" height="240" fill="#ffc83d"></rect>
+<path d="M36 240 C36 180 76 158 120 158 C164 158 204 180 204 240 Z" fill="#101b2e"></path>
+<path d="M104 130 H136 V162 C136 174 104 174 104 162 Z" fill="#c5d0e3"></path>
+<path d="M84 96 C84 68 98 54 120 54 C142 54 156 68 156 96 C156 126 140 146 120 146 C100 146 84 126 84 96 Z" fill="#f1f5fb"></path>
+<path d="M80 100 C74 58 94 38 122 38 C150 38 166 58 160 100 C156 98 154 90 152 80 C132 82 112 78 102 70 C98 82 88 90 86 100 Z" fill="#101b2e"></path>
+<rect x="64" y="182" width="112" height="70" rx="8" fill="#f1f5fb"></rect>
+<path d="M108 202 L98 212 L108 222 M132 202 L142 212 L132 222" fill="none" stroke="#101b2e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+      <div class="about-text">
+        <h2>Hi, I'm Adam</h2>
+        <p>I work in cyber security. Right now I'm learning Python, DNS and Git by building this site.</p>
+        <a class="status" href="https://github.com/adamdoescyber">Find me on GitHub</a>
+      </div>
+      <ul class="badges" aria-label="Certifications">
+        <li><img src="images/security-plus.png" alt="CompTIA Security+ badge" width="110" height="110"></li>
+        <li><img src="images/cysa-plus.png" alt="CompTIA CySA+ badge" width="110" height="110"></li>
+        <li><img src="images/csap.png" alt="CompTIA CSAP badge" width="110" height="110"></li>
+      </ul>
+    </div>
+  </footer>
 
 </body>
 </html>
