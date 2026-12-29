@@ -1,0 +1,7 @@
+# Files Git must leave out of the public upload
+
+# My private notes
+CLAUDE.md
+
+# Private Claude Code settings
+.claude/

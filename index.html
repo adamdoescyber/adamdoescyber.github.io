@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Tells the browser this is a modern HTML page -->
+<html lang="en">
+
+<!-- HEAD: information for the browser. Visitors don't see it on the page. -->
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit a phone screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The text shown on the browser tab -->
+  <title>Adam</title>
+  <!-- Connects the page to its styling file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- BODY: everything visitors see -->
+<body>
+
+  <!-- INTRO: who you are -->
+  <header>
+    <h1>Adam</h1>
+    <p>I work in cyber security. This site is where I share my projects and what I'm learning.</p>
+
+    <!-- Menu: each link jumps to the section with the matching id -->
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="#skills">Skills</a></li>
+        <li hidden><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SKILLS: only list a skill you can prove -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <!-- Badge pictures are saved in the images folder. "alt" describes a picture to people who can't see it. -->
+      <ul class="badges">
+        <li><img src="images/security-plus.png" alt="CompTIA Security+ badge" width="140" height="140"> CompTIA Security+: core cyber security skills</li>
+        <li><img src="images/cysa-plus.png" alt="CompTIA CySA+ badge" width="140" height="140"> CompTIA CySA+: finding and responding to threats</li>
+        <li><img src="images/csap.png" alt="CompTIA CSAP badge" width="140" height="140"> CompTIA CSAP: earned by holding both Security+ and CySA+</li>
+      </ul>
+    </section>
+
+    <!-- PROJECTS: not shown for now. To show it, delete the word "hidden" here and in the menu. Copy one <article> block to add another project -->
+    <section id="projects" hidden>
+      <h2>Projects</h2>
+
+      <article>
+        <h3>[project name]</h3>
+        <p>Status: [finished or In progress]</p>
+        <p>[what it does and what you learned]</p>
+        <p>[link to project]</p>
+      </article>
+    </section>
+
+    <!-- CONTACT: this page will be public, so no phone number or home address -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>GitHub: <a href="https://github.com/adamdoescyber">adamdoescyber</a></p>
+    </section>
+
+  </main>
+
+</body>
+</html>
